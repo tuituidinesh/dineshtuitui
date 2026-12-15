@@ -202,7 +202,7 @@ function renderProfile(xml) {
   document.querySelector("#footer-linkedin").hidden = !linkedin;
 }
 
-fetch("/profile.xml", { cache: "no-store" })
+fetch("./profile.xml", { cache: "no-store" })
   .then((response) => {
     if (!response.ok) throw new Error(`Could not load profile.xml (HTTP ${response.status}).`);
     return response.text();
