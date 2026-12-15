@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title>Profile CMS — Dinesh Tuitui</title>
+  <style>
+    :root { --paper:#f5f3ed; --ink:#20231f; --muted:#73766e; --line:#d9d9d0; --lime:#c9f36a; --sans:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); }
+    .wrap { width:min(920px,calc(100% - 40px)); margin:0 auto; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:24px 0; border-bottom:1px solid var(--line); }
+    header a { color:inherit; font-size:12px; font-weight:700; text-decoration:none; }
+    h1 { margin:38px 0 8px; font-size:clamp(34px,6vw,54px); letter-spacing:-.07em; }
+    .intro { margin:0 0 26px; color:var(--muted); font-size:14px; line-height:1.6; }
+    .notice { margin:18px 0; padding:13px 15px; border:1px solid var(--line); background:white; font-size:13px; line-height:1.5; }
+    .notice.error { border-color:#c45c45; color:#8d2f21; }
+    .notice.success { border-color:#7f9b4e; color:#36511f; background:#f3f8e9; }
+    .save-toast { position:fixed; z-index:5; right:22px; bottom:82px; max-width:calc(100% - 32px); padding:14px 18px; border:1px solid #7f9b4e; border-radius:6px; background:#f3f8e9; box-shadow:0 10px 32px #20231f30; color:#36511f; font-size:14px; font-weight:700; line-height:1.45; }
+    .save-toast::before { content:"✓"; margin-right:9px; color:#567b29; font-size:17px; }
+    .save-toast[hidden] { display:none; }
+    form { padding-bottom:70px; }
+    fieldset { min-width:0; margin:0 0 19px; padding:20px; border:1px solid var(--line); background:#fffefa; }
+    legend { padding:0 8px; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .field { display:flex; flex-direction:column; gap:6px; }
+    .field.wide { grid-column:1/-1; }
+    label { color:#555950; font-size:11px; font-weight:700; }
+    input, textarea { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:2px; background:white; color:var(--ink); font:14px/1.5 var(--sans); }
+    textarea { min-height:84px; resize:vertical; }
+    .item-card { position:relative; margin:12px 0; padding:15px; border:1px solid var(--line); background:white; }
+    .item-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .remove { border:0; background:transparent; color:#963b2b; font:700 11px var(--sans); cursor:pointer; }
+    .add, .button { display:inline-flex; align-items:center; gap:9px; border:0; padding:12px 15px; background:var(--ink); color:white; font-size:11px; font-weight:700; letter-spacing:.06em; text-decoration:none; text-transform:uppercase; cursor:pointer; }
+    .add { background:#e9e9df; color:var(--ink); }
+    .button.save { background:var(--lime); color:var(--ink); }
+    .actions { position:sticky; bottom:0; display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0; padding:14px 0; border-top:1px solid var(--line); background:#f5f3edee; backdrop-filter:blur(8px); }
+    .actions-right { display:flex; gap:9px; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline:3px solid #6f8e29; outline-offset:2px; }
+    @media(max-width:600px) {
+      .fields { grid-template-columns:1fr; }
+      .field.wide { grid-column:auto; }
+      fieldset { padding:15px; }
+      .actions { margin:0 -20px; padding:12px 20px; }
+      .button, .add { padding:11px; font-size:10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a href="/">← View profile</a>
+    <span aria-label="Local profile editor">Profile CMS</span>
+  </header>
+  <main class="wrap">
+    <h1>Edit your profile</h1>
+    <p class="intro">Update the fields below, add or remove entries, then save. Changes are written to <code>profile.xml</code>; reload the profile page to see them.</p>
+    <div id="status" class="notice" role="status" aria-live="polite">Loading profile data…</div>
+    <div id="save-toast" class="save-toast" role="status" aria-live="polite" hidden></div>
+    <form id="cms-form" hidden>
+      <fieldset><legend>Profile</legend><div class="fields" id="identity-fields"></div></fieldset>
+      <fieldset><legend>Highlights</legend><div id="focus-list"></div><button class="add" type="button" data-add="focus">+ Add highlight</button></fieldset>
+      <fieldset><legend>Skills</legend><div id="skills-list"></div><button class="add" type="button" data-add="skills">+ Add skill group</button></fieldset>
+      <fieldset><legend>Experience</legend><div id="experience-list"></div><button class="add" type="button" data-add="experience">+ Add role</button></fieldset>
+      <fieldset><legend>Education</legend><div id="education-list"></div><button class="add" type="button" data-add="education">+ Add education</button></fieldset>
+      <fieldset><legend>Certifications</legend><div id="certifications-list"></div><button class="add" type="button" data-add="certifications">+ Add certification</button></fieldset>
+      <fieldset><legend>Languages</legend><div id="languages-list"></div><button class="add" type="button" data-add="languages">+ Add language</button></fieldset>
+      <div class="actions">
+        <button class="add" type="button" id="reload">Reload saved XML</button>
+        <div class="actions-right">
+          <button class="add" type="button" id="backup">Download backup</button>
+          <button class="button save" type="submit">Save changes</button>
+        </div>
+      </div>
+    </form>
+  </main>
+  <script>
+    "use strict";
+    const form = document.querySelector("#cms-form");
+    const statusBox = document.querySelector("#status");
+    const saveToast = document.querySelector("#save-toast");
+    const identityFields = [
+      ["name", "Name"], ["role", "Role / headline"], ["location", "Location"],
+      ["headline", "Large page headline"], ["intro", "Intro", true], ["summary", "About me", true],
+      ["email", "Email"], ["linkedin", "LinkedIn URL"]
+    ];
+    const listConfig = {
+      focus: { label: "Highlight", fields: [["mark", "Visual marker"], ["title", "Title"], ["description", "Description", true]] },
+      skills: { label: "Skill group", fields: [["name", "Group name"], ["items", "Skills (one per line)", true]] },
+      experience: { label: "Role", fields: [["dates", "Dates"], ["title", "Job title"], ["organization", "Organization"], ["location", "Location"], ["description", "Description", true]] },
+      education: { label: "Education", fields: [["degree", "Degree / qualification"], ["school", "School"], ["years", "Years"]] },
+      certifications: { label: "Certification", fields: [["value", "Certification name"]] },
+      languages: { label: "Language", fields: [["name", "Language"], ["level", "Proficiency"]] }
+    };
+    let loadedXml = "";
+    let saveToastTimer;
+
+    function directChild(parent, name) {
+      return Array.from(parent.children).find((element) => element.tagName === name) || null;
+    }
+    function value(parent, name) {
+      return directChild(parent, name)?.textContent.trim() || "";
+    }
+    function childItems(parent, name) {
+      return Array.from(directChild(parent, name)?.children || []);
+    }
+    function makeField(labelText, key, initialValue, multiline, wide) {
+      const wrapper = document.createElement("div");
+      wrapper.className = `field${wide ? " wide" : ""}`;
+      const label = document.createElement("label");
+      label.textContent = labelText;
+      const input = document.createElement(multiline ? "textarea" : "input");
+      input.dataset.key = key;
+      input.value = initialValue || "";
+      label.appendChild(input);
+      wrapper.appendChild(label);
+      return wrapper;
+    }
+    function makeListCard(section, item, index) {
+      const config = listConfig[section];
+      const card = document.createElement("div");
+      card.className = "item-card";
+      const heading = document.createElement("div");
+      heading.className = "item-heading";
+      const title = document.createElement("span");
+      title.textContent = `${config.label} ${index + 1}`;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "remove";
+      remove.textContent = "Remove";
+      remove.addEventListener("click", () => {
+        card.remove();
+        renumber(section);
+      });
+      heading.append(title, remove);
+      card.appendChild(heading);
+      const fields = document.createElement("div");
+      fields.className = "fields";
+      for (const [key, label, multiline] of config.fields) {
+        let current = item[key] || "";
+        if (key === "items" && Array.isArray(item.items)) current = item.items.join("\n");
+        fields.appendChild(makeField(label, key, current, multiline, multiline));
+      }
+      card.appendChild(fields);
+      return card;
+    }
+    function renumber(section) {
+      document.querySelectorAll(`#${section}-list .item-card`).forEach((card, index) => {
+        card.querySelector(".item-heading span").textContent = `${listConfig[section].label} ${index + 1}`;
+      });
+    }
+    function renderList(section, data) {
+      const container = document.querySelector(`#${section}-list`);
+      container.replaceChildren(...data.map((item, index) => makeListCard(section, item, index)));
+    }
+    function parseProfile(xml) {
+      const parsed = new DOMParser().parseFromString(xml, "application/xml");
+      if (parsed.querySelector("parsererror") || parsed.documentElement.tagName !== "profile") {
+        throw new Error("The XML file is invalid or does not have a <profile> root.");
+      }
+      const root = parsed.documentElement;
+      const identity = directChild(root, "identity");
+      if (!identity) throw new Error("The XML file is missing the profile identity.");
+      const data = { identity: {} };
+      for (const [key] of identityFields) data.identity[key] = value(identity, key);
+      data.focus = childItems(root, "focus").map((item) => ({
+        mark: value(item, "mark"), title: value(item, "title"), description: value(item, "description")
+      }));
+      data.skills = childItems(root, "skills").map((group) => ({
+        name: value(group, "name"), items: childItems(group, "items").map((entry) => entry.textContent.trim())
+      }));
+      data.experience = childItems(root, "experience").map((item) => ({
+        dates: value(item, "dates"), title: value(item, "title"), organization: value(item, "organization"),
+        location: value(item, "location"), description: value(item, "description")
+      }));
+      data.education = childItems(root, "education").map((item) => ({
+        degree: value(item, "degree"), school: value(item, "school"), years: value(item, "years")
+      }));
+      data.certifications = childItems(root, "certifications").map((item) => ({ value: item.textContent.trim() }));
+      data.languages = childItems(root, "languages").map((item) => ({
+        name: value(item, "name"), level: value(item, "level")
+      }));
+      return data;
+    }
+    function renderForm(data) {
+      const identity = data.identity;
+      const fields = document.createElement("div");
+      fields.className = "fields";
+      identityFields.forEach(([key, label, multiline]) => {
+        fields.appendChild(makeField(label, key, identity[key], multiline, multiline));
+      });
+      identityFields.forEach(([key]) => {
+        const input = fields.querySelector(`[data-key="${key}"]`);
+        input.dataset.section = "identity";
+      });
+      document.querySelector("#identity-fields").replaceChildren(fields);
+      for (const section of Object.keys(listConfig)) renderList(section, data[section] || []);
+      form.hidden = false;
+      statusBox.textContent = "Loaded profile.xml. Edit fields, then save your changes.";
+      statusBox.classList.remove("error", "success");
+    }
+    function collectForm() {
+      const data = { identity: {} };
+      identityFields.forEach(([key]) => {
+        data.identity[key] = document.querySelector(`#identity-fields [data-key="${key}"]`).value.trim();
+      });
+      for (const section of Object.keys(listConfig)) {
+        data[section] = Array.from(document.querySelectorAll(`#${section}-list .item-card`), (card) => {
+          const item = {};
+          card.querySelectorAll("[data-key]").forEach((field) => {
+            item[field.dataset.key] = field.dataset.key === "items"
+              ? field.value.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
+              : field.value.trim();
+          });
+          return item;
+        });
+      }
+      return data;
+    }
+    function serializeProfile(data) {
+      const xml = document.implementation.createDocument("", "profile", null);
+      const root = xml.documentElement;
+      function add(parent, name, content) {
+        const child = xml.createElement(name);
+        child.textContent = content ?? "";
+        parent.appendChild(child);
+        return child;
+      }
+      const identity = add(root, "identity", "");
+      identityFields.forEach(([key]) => add(identity, key, data.identity[key]));
+      const focus = add(root, "focus", "");
+      data.focus.forEach((item) => {
+        const entry = add(focus, "item", "");
+        ["mark", "title", "description"].forEach((key) => add(entry, key, item[key]));
+      });
+      const skills = add(root, "skills", "");
+      data.skills.forEach((group) => {
+        const entry = add(skills, "group", "");
+        add(entry, "name", group.name);
+        const groupItems = add(entry, "items", "");
+        group.items.forEach((skill) => add(groupItems, "item", skill));
+      });
+      const experience = add(root, "experience", "");
+      data.experience.forEach((item) => {
+        const entry = add(experience, "item", "");
+        ["dates", "title", "organization", "location", "description"].forEach((key) => add(entry, key, item[key]));
+      });
+      const education = add(root, "education", "");
+      data.education.forEach((item) => {
+        const entry = add(education, "item", "");
+        ["degree", "school", "years"].forEach((key) => add(entry, key, item[key]));
+      });
+      const certifications = add(root, "certifications", "");
+      data.certifications.forEach((item) => add(certifications, "item", item.value));
+      const languages = add(root, "languages", "");
+      data.languages.forEach((item) => {
+        const entry = add(languages, "item", "");
+        ["name", "level"].forEach((key) => add(entry, key, item[key]));
+      });
+      return `<?xml version="1.0" encoding="utf-8"?>\n${new XMLSerializer().serializeToString(xml)}\n`;
+    }
+    async function loadProfile() {
+      const response = await fetch("/profile.xml", { cache: "no-store" });
+      if (!response.ok) throw new Error(`Could not read profile.xml (HTTP ${response.status}).`);
+      loadedXml = await response.text();
+      renderForm(parseProfile(loadedXml));
+    }
+    function showError(error) {
+      saveToast.hidden = true;
+      statusBox.textContent = error.message;
+      statusBox.classList.remove("success");
+      statusBox.classList.add("error");
+    }
+
+    document.querySelectorAll("[data-add]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const section = button.dataset.add;
+        document.querySelector(`#${section}-list`).appendChild(makeListCard(section, {}, document.querySelectorAll(`#${section}-list .item-card`).length));
+      });
+    });
+    document.querySelector("#reload").addEventListener("click", async () => {
+      if (confirm("Discard unsaved edits and reload profile.xml?")) {
+        try { await loadProfile(); } catch (error) { showError(error); }
+      }
+    });
+    document.querySelector("#backup").addEventListener("click", () => {
+      const blob = new Blob([serializeProfile(collectForm())], { type: "application/xml" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "profile-backup.xml";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearTimeout(saveToastTimer);
+      saveToast.hidden = true;
+      statusBox.textContent = "Saving profile.xml…";
+      statusBox.classList.remove("error", "success");
+      try {
+        const response = await fetch("/api/profile", {
+          method: "PUT",
+          headers: { "Content-Type": "application/xml; charset=utf-8" },
+          body: serializeProfile(collectForm())
+        });
+        if (!response.ok) throw new Error(`Could not save profile.xml (HTTP ${response.status}).`);
+        loadedXml = await response.text();
+        statusBox.textContent = "Saved successfully to profile.xml. Reload the profile page to see your changes.";
+        statusBox.classList.add("success");
+        saveToast.textContent = "Profile saved successfully to profile.xml.";
+        saveToast.hidden = false;
+        saveToastTimer = setTimeout(() => { saveToast.hidden = true; }, 6000);
+      } catch (error) {
+        showError(error);
+      }
+    });
+    loadProfile().catch(showError);
+  </script>
+</body>
+</html>

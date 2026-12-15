@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<profile>
+  <identity>
+    <name>Dinesh Tuitui</name>
+    <role>Software Developer</role>
+    <location>Oulu, North Ostrobothnia, Finland</location>
+    <headline>Building systems that keep working.</headline>
+    <intro>I’m Dinesh Tuitui, a software developer with 15+ years of experience building and maintaining business systems with .NET and SQL Server.</intro>
+    <summary>Since 2018, I’ve worked at Pinja on Forest by Pinja, an ERP used by companies across Europe. Before that, I spent eight years building database systems for public projects in Nepal and Afghanistan. C#, VB.NET, and SQL Server are my main tools; Claude Code and GitHub Copilot are part of how I work today. I’m based in the Oulu region.</summary>
+    <email>dinesh.tuitui@outlook.com</email>
+    <linkedin>https://www.linkedin.com/in/dinesh-tuitui/</linkedin>
+  </identity>
+  <focus>
+    <item>
+      <mark>.NET</mark>
+      <title>Business applications</title>
+      <description>Building and maintaining .NET software for Windows, datacenter, and backend environments.</description>
+    </item>
+    <item>
+      <mark>SQL</mark>
+      <title>Data that holds up</title>
+      <description>Designing relational databases, optimizing queries, and developing dependable data access components.</description>
+    </item>
+    <item>
+      <mark>↔</mark>
+      <title>Reliable systems</title>
+      <description>Debugging production issues, improving performance, and keeping integrations running smoothly.</description>
+    </item>
+  </focus>
+  <skills>
+    <group>
+      <name>Languages &amp; frameworks</name>
+      <items>
+        <item>C#</item>
+        <item>VB.NET</item>
+        <item>.NET</item>
+        <item>.NET Core</item>
+        <item>Object-oriented programming</item>
+        <item>Java</item>
+      </items>
+    </group>
+    <group>
+      <name>Services &amp; integration</name>
+      <items>
+        <item>gRPC</item>
+        <item>WCF</item>
+      </items>
+    </group>
+    <group>
+      <name>Databases</name>
+      <items>
+        <item>SQL Server</item>
+        <item>Relational database design</item>
+        <item>Query optimization</item>
+        <item>Data access</item>
+      </items>
+    </group>
+    <group>
+      <name>Engineering</name>
+      <items>
+        <item>Debugging</item>
+        <item>Application development</item>
+        <item>Performance improvement</item>
+        <item>System reliability</item>
+        <item>Code review</item>
+      </items>
+    </group>
+    <group>
+      <name>Version control</name>
+      <items>
+        <item>Git</item>
+        <item>SVN</item>
+      </items>
+    </group>
+    <group>
+      <name>Delivery &amp; collaboration</name>
+      <items>
+        <item>CI/CD</item>
+        <item>Agile</item>
+        <item>Scrum</item>
+        <item>Jira</item>
+        <item>Confluence</item>
+      </items>
+    </group>
+    <group>
+      <name>AI development tools</name>
+      <items>
+        <item>AI Agents</item>
+        <item>Claude Code</item>
+        <item>GitHub Copilot</item>
+        <item>Agents and Workflows</item>
+      </items>
+    </group>
+  </skills>
+  <experience>
+    <item>
+      <dates>Aug 2020 — Jan 2027</dates>
+      <title>Software Developer</title>
+      <organization>Pinja Digital Oy</organization>
+      <location>Kempele, Finland</location>
+      <description>Design, develop, and maintain .NET software for Windows applications, datacenter, and backend environments. Develop and optimize relational databases, queries, and data access components; troubleshoot issues, improve performance, and ensure system reliability.</description>
+    </item>
+    <item>
+      <dates>Jan 2018 — Jul 2020</dates>
+      <title>Software Developer</title>
+      <organization>PiiMega Oy</organization>
+      <location>Kempele, Finland</location>
+      <description>Designed, developed, and maintained .NET software for Windows applications, datacenter, and backend environments. Developed relational database structures, queries, and data access components; maintained and improved existing applications.</description>
+    </item>
+    <item>
+      <dates>Jul 2016 — Nov 2016</dates>
+      <title>Database and Web Developer</title>
+      <organization>International Centre for Integrated Mountain Development (ICIMOD)</organization>
+      <location>Khumaltar, Patan 44700, Nepal</location>
+      <description>Developed database and web-based information systems addressing different thematic areas.</description>
+    </item>
+    <item>
+      <dates>Sep 2015 — Jul 2016</dates>
+      <title>Freelance Software Developer</title>
+      <organization>Freelancer</organization>
+      <location>Bhaktapur, Nepal</location>
+      <description>Application development, database analysis, and database design.</description>
+    </item>
+    <item>
+      <dates>Jun 2007 — Aug 2015</dates>
+      <title>Senior Software Developer</title>
+      <organization>Softwel P. Ltd.</organization>
+      <location>Kathmandu, Nepal</location>
+      <description>Worked as a .NET programmer, database analyst and designer, and software trainer.</description>
+    </item>
+    <item>
+      <dates>Aug 2014 — May 2015</dates>
+      <title>Lecturer</title>
+      <organization>Aberdeen Int’l College</organization>
+      <location>Jawalakhel, Lalitpur</location>
+      <description>Taught B.Sc. CSIT students Software Engineering, Compiler Construction and Design, Theory of Computing, and other computer courses.</description>
+    </item>
+    <item>
+      <dates>Aug 2014 — Jan 2015</dates>
+      <title>Lecturer</title>
+      <organization>Himalayan College of Engineering</organization>
+      <location>Chyasal, Patan, Nepal</location>
+      <description>Taught Compiler Construction and Design to sixth-semester B.Sc. CSIT students.</description>
+    </item>
+  </experience>
+  <education>
+    <item>
+      <degree>Master’s degree, Computer Science and Information Technologies</degree>
+      <school>Tribhuvan University</school>
+      <years>2011–2015</years>
+    </item>
+    <item>
+      <degree>Bachelor of Science, Computer Science and Information Technology</degree>
+      <school>Amrit Science Campus</school>
+      <years>2004–2007</years>
+    </item>
+    <item>
+      <degree>High School</degree>
+      <school>Khwopa Higher Secondary School</school>
+      <years>2001–2003</years>
+    </item>
+    <item>
+      <degree>SLC</degree>
+      <school>Wise Land Secondary English School</school>
+      <years>1991–2001</years>
+    </item>
+  </education>
+  <certifications>
+    <item>Agents and Workflows</item>
+    <item>AI Agents Fundamentals</item>
+  </certifications>
+  <languages>
+    <item>
+      <name>Nepal Bhasa</name>
+      <level>Native or Bilingual</level>
+    </item>
+    <item>
+      <name>English</name>
+      <level>Professional Working</level>
+    </item>
+    <item>
+      <name>Nepali</name>
+      <level>Professional Working</level>
+    </item>
+    <item>
+      <name>Finnish</name>
+      <level>Elementary</level>
+    </item>
+    <item>
+      <name>Hindi</name>
+      <level>Limited Working</level>
+    </item>
+  </languages>
+</profile>
